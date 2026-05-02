@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Small Big Game</title>
+  <style>
+    body { text-align: center; font-family: Arial; background:#111; color:white;}
+    button { padding: 15px 30px; margin: 10px; font-size:18px; border:none; border-radius:10px;}
+    .small { background:blue; color:white;}
+    .big { background:red; color:white;}
+  </style>
+</head>
+<body>
+
+<h1>🎯 Small Big Prediction</h1>
+<p>Select your choice:</p>
+
+<button class="small" onclick="play('small')">Small (0-4)</button>
+<button class="big" onclick="play('big')">Big (5-9)</button>
+
+<h2 id="result"></h2>
+
+<script>
+function play(choice) {
+    let number = Math.floor(Math.random() * 10);
+    let result = (number <= 4) ? 'small' : 'big';
+
+    if(choice === result) {
+        document.getElementById("result").innerHTML =
+        "Number: " + number + " → 🎉 You Win!";
+    } else {
+        document.getElementById("result").innerHTML =
+        "Number: " + number + " → ❌ You Lose!";
+    }
+}
+</script>
+
+</body>
+</html>
